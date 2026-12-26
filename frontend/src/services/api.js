@@ -1,7 +1,10 @@
+
 import axios from 'axios'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/'
+
 const API = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api/',
+  baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -31,7 +34,6 @@ API.interceptors.response.use(
   (response) => response,
 
   async (error) => {
-
     const originalRequest = error.config
 
     if (
@@ -40,7 +42,6 @@ API.interceptors.response.use(
       !originalRequest.url.includes('auth/login/') &&
       !originalRequest.url.includes('auth/token/refresh/')
     ) {
-
       originalRequest._retry = true
 
       const refreshToken = localStorage.getItem('refresh')
@@ -52,9 +53,8 @@ API.interceptors.response.use(
       }
 
       try {
-
         const response = await axios.post(
-          'http://127.0.0.1:8000/api/auth/token/refresh/',
+          `${API_BASE_URL}auth/token/refresh/`,
           {
             refresh: refreshToken,
           }
@@ -69,7 +69,6 @@ API.interceptors.response.use(
         return API(originalRequest)
 
       } catch (refreshError) {
-
         localStorage.removeItem('user')
         localStorage.removeItem('access')
         localStorage.removeItem('refresh')
