@@ -193,12 +193,16 @@ function ComplaintDetails() {
                 className="border border-[#e3e7df] bg-white p-3"
               >
                 <a
-                  href={`http://127.0.0.1:8000${img.image}`}
+                  href={img.image.startsWith('http')
+                    ? img.image
+                    : `https://civictrack.averthost.app${img.image}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
                   <img
-                    src={`http://127.0.0.1:8000${img.image}`}
+                    src={img.image.startsWith('http')
+                      ? img.image
+                      : `https://civictrack.averthost.app${img.image}`}
                     alt={`${imageType.toLowerCase()} complaint`}
                     className="w-full h-56 object-cover"
                   />
@@ -507,8 +511,8 @@ function ComplaintDetails() {
                       <span
                         key={star}
                         className={`text-2xl ${star <= complaint.feedback.rating
-                            ? 'text-amber-500'
-                            : 'text-[#d5dbd3]'
+                          ? 'text-amber-500'
+                          : 'text-[#d5dbd3]'
                           }`}
                       >
                         ★
@@ -563,8 +567,8 @@ function ComplaintDetails() {
                             setFeedbackError('')
                           }}
                           className={`text-3xl transition-colors ${star <= rating
-                              ? 'text-amber-500'
-                              : 'text-[#d5dbd3] hover:text-amber-400'
+                            ? 'text-amber-500'
+                            : 'text-[#d5dbd3] hover:text-amber-400'
                             }`}
                           aria-label={`Rate ${star} out of 5`}
                         >

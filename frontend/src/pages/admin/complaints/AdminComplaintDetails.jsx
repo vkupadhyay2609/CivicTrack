@@ -46,15 +46,15 @@ function AdminComplaintDetails() {
         return date ? new Date(date).toLocaleString() : 'Date unavailable'
     }
 
-    const getImageUrl = (imagePath) => {
-        if (!imagePath) return ''
+const getImageUrl = (imagePath) => {
+    if (!imagePath) return ''
 
-        if (imagePath.startsWith('http')) {
-            return imagePath
-        }
-
-        return `http://127.0.0.1:8000${imagePath}`
+    if (imagePath.startsWith('http')) {
+        return imagePath
     }
+
+    return `https://civictrack.averthost.app${imagePath}`
+}
 
     const getStatusStyle = (status) => {
         const styles = {
